@@ -886,6 +886,8 @@ public sealed class MasterBugTests : IDisposable
         var project = ReadRepoFile("ALog/ALog.csproj");
         Assert.Contains("GHSA-846f-f764-76mx", project, StringComparison.Ordinal);
         Assert.Contains("GHSA-2fmv-rv2c-59x7", project, StringComparison.Ordinal);
+        Assert.Contains("GHSA-jhxf-6qff-p2jg", project, StringComparison.Ordinal);
+        Assert.Contains("Microsoft.Bcl.Cryptography", project, StringComparison.Ordinal);
         var projectLines = NonEmptyLines(project);
         for (var i = 0; i < projectLines.Count; i++)
         {

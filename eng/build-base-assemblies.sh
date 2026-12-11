@@ -43,7 +43,11 @@ main() {
     return 1
   fi
   cp "$root/global.json" "$src/global.json"
-  dotnet build "$src/ALog.Extensions.Logging/ALog.Extensions.Logging.csproj" -c Release --nologo
+  # Historical base refs can predate vulnerability pins (NU1903). Audit stays
+  # fully enabled on the PR/branch build and vuln-check; only this temporary
+  # coverage-metadata worktree turns it off so the baseline can still compile.
+  dotnet build "$src/ALog.Extensions.Logging/ALog.Extensions.Logging.csproj" \
+    -c Release --nologo -p:NuGetAudit=false
   local alog ext
   alog="$src/ALog/bin/Release/net10.0/ALog.dll"
   ext="$src/ALog.Extensions.Logging/bin/Release/net10.0/ALog.Extensions.Logging.dll"
