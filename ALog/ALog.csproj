@@ -44,7 +44,7 @@ It is designed to be simple to use, highly configurable, and ready for modern de
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="AWSSDK.CloudWatchLogs" Version="4.1.0.3" />
+    <PackageReference Include="AWSSDK.CloudWatchLogs" Version="4.1.0.6" />
     <PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.0" />
     <!-- Entra / Azure AD auth left the driver package. This direct reference keeps that stack in the Full zip. -->
     <PackageReference Include="Microsoft.Data.SqlClient.Extensions.Azure" Version="8.0.0" />
